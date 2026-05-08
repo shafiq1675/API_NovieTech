@@ -1,0 +1,244 @@
+// ============================================================================
+// NOVIETECH - GLOBAL STYLES & THEME VARIABLES
+// ============================================================================
+
+// PRIMARY COLORS
+$color-white: #FFFFFF;
+$color-black: #000000;
+
+// VIVID GREEN ACCENTS
+$color-green-primary: #00D084;      // Vivid Green
+$color-green-light: #E8F9F4;        // Light Green Background
+$color-green-dark: #009B6A;         // Dark Green for depth
+$color-green-hover: #00C870;        // Hover State
+
+// NEUTRAL COLORS
+$color-gray-50: #F9FAFB;
+$color-gray-100: #F3F4F6;
+$color-gray-200: #E5E7EB;
+$color-gray-300: #D1D5DB;
+$color-gray-400: #9CA3AF;
+$color-gray-500: #6B7280;
+$color-gray-600: #4B5563;
+$color-gray-700: #374151;
+$color-gray-800: #1F2937;
+$color-gray-900: #111827;
+
+// SEMANTIC COLORS
+$color-success: #10B981;
+$color-warning: #F59E0B;
+$color-error: #EF4444;
+$color-info: #3B82F6;
+
+// POS TERMINAL THEME
+$pos-background: $color-white;
+$pos-accent: $color-green-primary;
+$pos-text: $color-gray-900;
+$pos-border: $color-gray-200;
+$pos-hover-bg: $color-green-light;
+
+// ERP BACKEND THEME
+$erp-sidebar-bg: $color-gray-900;
+$erp-sidebar-text: $color-white;
+$erp-sidebar-hover: $color-green-primary;
+$erp-header-bg: $color-white;
+$erp-content-bg: $color-gray-50;
+
+// TYPOGRAPHY
+$font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$font-size-base: 14px;
+$font-size-sm: 12px;
+$font-size-lg: 16px;
+$font-size-xl: 18px;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// SPACING
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 24px;
+$spacing-2xl: 32px;
+
+// BORDERS & SHADOWS
+$border-radius: 4px;
+$border-radius-lg: 8px;
+$box-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$box-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+$box-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+// TRANSITIONS
+$transition-fast: 150ms ease-in-out;
+$transition-normal: 300ms ease-in-out;
+$transition-slow: 500ms ease-in-out;
+
+// ============================================================================
+// GLOBAL RESET & BASE STYLES
+// ============================================================================
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: 1.5;
+  color: $color-gray-900;
+  background-color: $color-white;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ============================================================================
+// TYPOGRAPHY
+// ============================================================================
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-bold;
+  line-height: 1.2;
+  margin-bottom: $spacing-md;
+}
+
+h1 { font-size: 28px; }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+h4 { font-size: 18px; }
+h5 { font-size: 16px; }
+h6 { font-size: 14px; }
+
+p {
+  margin-bottom: $spacing-md;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+a {
+  color: $color-green-primary;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-green-dark;
+    text-decoration: underline;
+  }
+}
+
+// ============================================================================
+// FORMS
+// ============================================================================
+
+input,
+textarea,
+select {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $color-gray-300;
+  border-radius: $border-radius;
+  transition: all $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $color-green-primary;
+    box-shadow: 0 0 0 3px rgba(0, 208, 132, 0.1);
+  }
+
+  &:disabled {
+    background-color: $color-gray-100;
+    color: $color-gray-500;
+    cursor: not-allowed;
+  }
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+// ============================================================================
+// BUTTONS
+// ============================================================================
+
+button {
+  font-family: $font-family-base;
+  cursor: pointer;
+  border: none;
+  border-radius: $border-radius;
+  padding: $spacing-sm $spacing-lg;
+  font-weight: $font-weight-medium;
+  transition: all $transition-fast;
+
+  &:focus {
+    outline: 2px solid $color-green-primary;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ============================================================================
+// UTILITIES
+// ============================================================================
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+.grid {
+  display: grid;
+  gap: $spacing-lg;
+}
+
+.flex {
+  display: flex;
+
+  &.flex-center {
+    align-items: center;
+    justify-content: center;
+  }
+
+  &.flex-between {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &.flex-column {
+    flex-direction: column;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
